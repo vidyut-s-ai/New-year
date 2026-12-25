@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doon Institute of Nursing & Paramedical Sciences</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a2e; background: #f8f9fa; }
+
+  /* NAVBAR */
+  nav {
+    background: linear-gradient(135deg, #1a237e, #0d47a1);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+  .nav-logo .logo-circle {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: white; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 18px; color: #1a237e;
+  }
+  .nav-logo span { color: white; font-size: 15px; font-weight: 600; line-height: 1.3; max-width: 200px; }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    padding: 8px 12px; border-radius: 6px; font-size: 13px; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.15); color: white; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1a237e 0%, #0d47a1 50%, #1565c0 100%);
+    color: white; text-align: center; padding: 70px 20px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4); border-radius: 20px;
+    padding: 6px 18px; font-size: 13px; margin-bottom: 20px; letter-spacing: 1px;
+  }
+  .hero h1 { font-size: 32px; font-weight: 700; margin-bottom: 12px; line-height: 1.3; }
+  .hero p { font-size: 16px; opacity: 0.9; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: white; color: #1a237e; padding: 12px 28px;
+    border-radius: 25px; font-weight: 700; text-decoration: none; font-size: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+  .btn-outline {
+    border: 2px solid white; color: white; padding: 12px 28px;
+    border-radius: 25px; font-weight: 600; text-decoration: none; font-size: 14px;
+    transition: background 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.2); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: white; display: flex; justify-content: center;
+    flex-wrap: wrap; gap: 0; box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+  }
+  .stat-item {
+    padding: 20px 40px; text-align: center; border-right: 1px solid #e8eaf6;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 700; color: #1a237e; }
+  .stat-label { font-size: 12px; color: #666; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* SECTION */
+  section { padding: 60px 20px; }
+  .section-title { text-align: center; font-size: 26px; font-weight: 700; color: #1a237e; margin-bottom: 8px; }
+  .section-sub { text-align: center; color: #666; margin-bottom: 40px; font-size: 15px; }
+  .divider { width: 60px; height: 3px; background: #0d47a1; margin: 12px auto 40px; border-radius: 2px; }
+
+  /* COURSES */
+  .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; }
+  .course-card {
+    background: white; border-radius: 12px; padding: 28px 24px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08); border-left: 4px solid #0d47a1;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .course-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+  .course-icon { font-size: 36px; margin-bottom: 14px; }
+  .course-card h3 { font-size: 17px; font-weight: 700; color: #1a237e; margin-bottom: 6px; }
+  .course-card p { font-size: 13px; color: #666; line-height: 1.6; margin-bottom: 14px; }
+  .course-duration {
+    display: inline-block; background: #e8eaf6; color: #1a237e;
+    padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;
+  }
+
+  /* FACILITIES */
+  .facilities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; max-width: 800px; margin: 0 auto; }
+  .facility-item {
+    background: white; border-radius: 12px; padding: 24px 16px;
+    text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    transition: transform 0.2s;
+  }
+  .facility-item:hover { transform: translateY(-3px); }
+  .facility-icon { font-size: 32px; margin-bottom: 10px; }
+  .facility-item p { font-size: 13px; font-weight: 600; color: #333; }
+
+  /* WHY US */
+  .why-bg { background: linear-gradient(135deg, #e8eaf6, #e3f2fd); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; }
+  .why-card {
+    background: white; border-radius: 12px; padding: 24px 20px;
+    text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .why-card .icon { font-size: 40px; margin-bottom: 12px; }
+  .why-card h4 { font-size: 15px; font-weight: 700; color: #1a237e; margin-bottom: 8px; }
+  .why-card p { font-size: 13px; color: #666; line-height: 1.6; }
+
+  /* CONTACT */
+  .contact-bg { background: #1a237e; color: white; }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; max-width: 800px; margin: 0 auto; }
+  .contact-card { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 24px 20px; text-align: center; border: 1px solid rgba(255,255,255,0.2); }
+  .contact-card .icon { font-size: 32px; margin-bottom: 12px; }
+  .contact-card h4 { font-size: 14px; font-weight: 600; opacity: 0.8; margin-bottom: 6px; }
+  .contact-card p { font-size: 14px; font-weight: 600; }
+  .contact-card a { color: #90caf9; text-decoration: none; }
+
+  /* FOOTER */
+  footer {
+    background: #0d0d2b; color: rgba(255,255,255,0.7);
+    text-align: center; padding: 20px;
+    font-size: 13px;
+  }
+  footer span { color: #90caf9; }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 24px; }
+    .stat-item { padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-circle">D</div>
+    <span>Doon Institute of Nursing & Paramedical Sciences</span>
+  </div>
+  <div class="nav-links">
+    <a href="#courses">Courses</a>
+    <a href="#facilities">Facilities</a>
+    <a href="#why">Why Us</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">⭐ Rated 4.7/5 — Trusted by Students</div>
+  <h1>Doon Institute of Nursing &<br>Paramedical Sciences</h1>
+  <p>Shaping the future of healthcare in Bihar. Excellence in nursing education since our founding — where compassion meets knowledge.</p>
+  <div class="hero-btns">
+    <a href="#courses" class="btn-primary">🎓 Explore Courses</a>
+    <a href="#contact" class="btn-outline">📞 Contact Us</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">4.7⭐</div>
+    <div class="stat-label">Student Rating</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">168+</div>
+    <div class="stat-label">Reviews</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Programs Offered</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Placement Support</div>
+  </div>
+</div>
+
+<!-- COURSES -->
+<section id="courses">
+  <h2 class="section-title">Our Programs</h2>
+  <p class="section-sub">Choose the right course to begin your healthcare journey</p>
+  <div class="divider"></div>
+  <div class="courses-grid">
+    <div class="course-card">
+      <div class="course-icon">🎓</div>
+      <h3>B.Sc Nursing</h3>
+      <p>A comprehensive 4-year undergraduate program providing in-depth knowledge of nursing science, patient care, and clinical practice.</p>
+      <span class="course-duration">⏱ 4 Years</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">🏥</div>
+      <h3>GNM</h3>
+      <p>General Nursing & Midwifery — a 3-year diploma program focused on core nursing skills and practical hospital training.</p>
+      <span class="course-duration">⏱ 3 Years</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">💉</div>
+      <h3>ANM</h3>
+      <p>Auxiliary Nurse Midwifery — a 2-year program ideal for community healthcare, primary care, and maternal health services.</p>
+      <span class="course-duration">⏱ 2 Years</span>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities" style="background: #f0f4ff;">
+  <h2 class="section-title">Our Facilities</h2>
+  <p class="section-sub">World-class infrastructure to support your learning</p>
+  <div class="divider"></div>
+  <div class="facilities-grid">
+    <div class="facility-item">
+      <div class="facility-icon">🏨</div>
+      <p>Modern Hostel</p>
+    </div>
+    <div class="facility-item">
+      <div class="facility-icon">📚</div>
+      <p>Library</p>
+    </div>
+    <div class="facility-item">
+      <div class="facility-icon">🔬</div>
+      <p>Science Lab</p>
+    </div>
+    <div class="facility-item">
+      <div class="facility-icon">🏋️</div>
+      <p>Sports Ground</p>
+    </div>
+    <div class="facility-item">
+      <div class="facility-icon">🖥️</div>
+      <p>Computer Lab</p>
+    </div>
+    <div class="facility-item">
+      <div class="facility-icon">🚑</div>
+      <p>Clinical Training</p>
+    </div>
+    <div class="facility-item">
+      <div class="facility-icon">🍽️</div>
+      <p>Cafeteria</p>
+    </div>
+    <div class="facility-item">
+      <div class="facility-icon">📡</div>
+      <p>Wi-Fi Campus</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="why-bg">
+  <h2 class="section-title">Why Choose Us?</h2>
+  <p class="section-sub">What makes Doon Institute the right choice for your future</p>
+  <div class="divider"></div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="icon">👨‍⚕️</div>
+      <h4>Expert Faculty</h4>
+      <p>Learn from experienced healthcare professionals and qualified nursing educators dedicated to your growth.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">🏆</div>
+      <h4>Practical Training</h4>
+      <p>Hands-on clinical training in real hospital settings to prepare you for professional healthcare environments.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">💼</div>
+      <h4>Placement Support</h4>
+      <p>Dedicated placement cell helping students secure jobs in top hospitals and healthcare organizations.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">❤️</div>
+      <h4>Student Care</h4>
+      <p>A supportive environment where every student's academic and personal growth is prioritized.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+  <h2 class="section-title" style="color:white;">Contact Us</h2>
+  <p class="section-sub" style="color:rgba(255,255,255,0.7);">We're here to help you begin your journey</p>
+  <div class="divider" style="background:rgba(255,255,255,0.5);"></div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="icon">📍</div>
+      <h4>Address</h4>
+      <p>Dhodhi Anandka, Arizrpur Ragho,<br>Muzaffarpur, Bihar 844118</p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">📞</div>
+      <h4>Phone</h4>
+      <p><a href="tel:+918340714816">+91 83407 14816</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">📧</div>
+      <h4>Email</h4>
+      <p><a href="mailto:vidyutronny@gmail.com">vidyutronny@gmail.com</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">🕐</div>
+      <h4>Working Hours</h4>
+      <p>Mon – Sat: 9:00 AM – 5:00 PM<br>Sunday: Closed</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Doon Institute of Nursing & Paramedical Sciences</span> | Muzaffarpur, Bihar</p>
+  <p style="margin-top:6px; font-size:12px;">Designed with ❤️ for excellence in healthcare education</p>
+</footer>
+
+</body>
+</html>
